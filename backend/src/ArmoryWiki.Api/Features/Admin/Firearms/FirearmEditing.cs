@@ -184,7 +184,6 @@ internal static class FirearmEditing
     public static readonly Expression<Func<Firearm, bool>> ReadyToPublish = f =>
         f.CountryOfOriginId != null
         && f.DesignDate != null
-        && f.OperatingMechanismId != null
         && f.Variants.Any(v => v.IsBaseVariant
             && v.Chamberings.Any(c => c.IsPrimary && c.Cartridge.Status == PublishStatus.Published));
 
@@ -200,11 +199,6 @@ internal static class FirearmEditing
         if (f.DesignDate is null)
         {
             missing.Add("designDate");
-        }
-
-        if (f.OperatingMechanismId is null)
-        {
-            missing.Add("mechanism");
         }
 
         var primary = f.Variants.FirstOrDefault(v => v.IsBaseVariant)?.Chamberings.FirstOrDefault(c => c.IsPrimary);

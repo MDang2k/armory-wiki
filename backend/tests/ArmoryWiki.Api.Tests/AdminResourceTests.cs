@@ -134,13 +134,11 @@ public sealed class AdminResourceTests(DatabaseFixture fixture) : IAsyncLifetime
     }
 
     [Fact]
-    public async Task A_cartridge_needs_a_country_before_publishing()
+    public async Task A_cartridge_needs_only_a_name_to_publish()
     {
-        var k = await CreateAsync<CartridgeInput>("cartridges", new { name = "Test 9x99mm", type = "Pistol" });
-        Assert.Equal(["country"], k.MissingForPublish);
-        await ProblemAsync(await PostAsync("cartridges", k, "publish"), HttpStatusCode.BadRequest);
+        var k = await CreateAsync<CartridgeInput>("cartridges", new { name = "Test 9x99mm" });
+        Assert.Empty(k.MissingForPublish); // type and country can follow (ADR-0008)
 
-        k = await ReadAsync<CartridgeInput>(await PutAsync("cartridges", k, k.Details with { Country = "belgium" }));
         k = await ReadAsync<CartridgeInput>(await PostAsync("cartridges", k, "publish"));
 
         Assert.Equal(PublishStatus.Published, k.Status);
@@ -160,12 +158,10 @@ public sealed class AdminResourceTests(DatabaseFixture fixture) : IAsyncLifetime
     }
 
     [Fact]
-    public async Task A_cartridge_type_is_required_to_publish_and_locked_when_given()
+    public async Task A_cartridge_type_is_locked_when_given()
     {
-        var untyped = await CreateAsync<CartridgeInput>("cartridges", new { name = "Test Untyped Round", country = "belgium" });
         var typed = await CreateAsync<CartridgeInput>("cartridges", new { name = "Test Typed Round", type = "Pistol" });
 
-        Assert.Equal(["type"], untyped.MissingForPublish);
         Assert.Contains("type", typed.LockedFields); // even the first enum value counts as supplied
     }
 

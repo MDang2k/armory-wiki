@@ -171,7 +171,7 @@ Content that exists but is not yet shown publicly, such as freshly imported fire
 Content visible on the public site.
 
 **Publish requirements**:
-What must be filled in before content can be published. A firearm needs a country of origin, design date, operating mechanism and a base variant whose primary cartridge is published; a cartridge needs its type and country of origin; people and organizations only need a name.
+What must be filled in before content can be published. A firearm needs a country of origin, design date and a base variant whose primary cartridge is published; cartridges, people and organizations only need a name. Everything else, the operating mechanism included, can follow later.
 _Avoid_: publish gate, validation
 
 **Unpublish**:

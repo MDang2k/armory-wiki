@@ -10,7 +10,7 @@ namespace ArmoryWiki.Api.Import;
 public static class ImportCommands
 {
     public static bool IsImportCommand(string[] args) =>
-        args is [WikidataImporter.Command or CommonsImporter.Command or WikipediaImporter.Command or ForgottenWeaponsImporter.Command, ..];
+        args is [WikidataImporter.Command or CommonsImporter.Command or WikipediaImporter.Command or ForgottenWeaponsImporter.Command or PublishReady.Command, ..];
 
     public static async Task<int> RunAsync(string[] args, IServiceProvider services, CancellationToken ct = default)
     {
@@ -41,6 +41,7 @@ public static class ImportCommands
                 WikidataImporter.Command => new WikidataImporter(db, client, r).RunAsync(ct),
                 CommonsImporter.Command => new CommonsImporter(db, client, store, r, dryRun).RunAsync(ct),
                 WikipediaImporter.Command => new WikipediaImporter(db, client, r).RunAsync(ct),
+                PublishReady.Command => new PublishReady(db, r).RunAsync(ct),
                 _ => new ForgottenWeaponsImporter(db, new YouTubeClient(http, youTubeKey!), r).RunAsync(ct),
             }, ct);
             failed = false;

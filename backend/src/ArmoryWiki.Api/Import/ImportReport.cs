@@ -19,10 +19,10 @@ public sealed class ImportReport(string command, bool dryRun)
     /// <summary>The first few firearms created, so a dry run shows what it would bring in.</summary>
     public List<string> Sample { get; } = [];
 
-    public void Count(string kind, string outcome)
+    public void Count(string kind, string outcome, int by = 1)
     {
         var outcomes = Counts.TryGetValue(kind, out var o) ? o : Counts[kind] = [];
-        outcomes[outcome] = outcomes.GetValueOrDefault(outcome) + 1;
+        outcomes[outcome] = outcomes.GetValueOrDefault(outcome) + by;
     }
 
     public int CountOf(string kind, string outcome) =>

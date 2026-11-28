@@ -20,6 +20,7 @@ cd backend && dotnet run --project src/ArmoryWiki.Api -- import-commons --dry-ru
 cd backend && dotnet run --project src/ArmoryWiki.Api -- import-wikipedia --dry-run  # prose for firearms with a WikipediaTitle
 cd backend && dotnet user-secrets set YouTube:ApiKey "<YouTube Data API v3 key>" --project src/ArmoryWiki.Api   # once, for import-fw-videos
 cd backend && dotnet run --project src/ArmoryWiki.Api -- import-fw-videos --dry-run  # suggested Forgotten Weapons videos
+cd backend && dotnet run --project src/ArmoryWiki.Api -- publish-ready --dry-run     # publish every draft that meets the publish requirements (ADR-0008)
 cp frontend/.env.example frontend/.env.local            # once; set REVALIDATE_SECRET
 cd backend && dotnet user-secrets set Frontend:RevalidateUrl http://localhost:3000/api/revalidate --project src/ArmoryWiki.Api   # once
 cd backend && dotnet user-secrets set Frontend:RevalidateSecret "<same as REVALIDATE_SECRET>" --project src/ArmoryWiki.Api      # once
@@ -51,7 +52,7 @@ Data:
 - `CreatedAt`/`UpdatedAt` (UTC) are set in `SaveChangesAsync`.
 - Long-form text is Markdown in a `text` column.
 - Public endpoints return `Published` rows only; admin endpoints opt out explicitly.
-- Importers match on `WikidataId` only, never write a field listed in `LockedFields`, only fill empty fields on published content, and never change `Status` or delete anything.
+- Importers match on `WikidataId` only, never write a field listed in `LockedFields`, only fill empty fields on published content, and never change `Status` or delete anything. Publishing their drafts is the separate `publish-ready` command (ADR-0008).
 
 Backend:
 - File-scoped namespaces, `sealed` classes by default, records for DTOs.

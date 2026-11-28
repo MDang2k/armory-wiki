@@ -189,7 +189,7 @@ public sealed class AdminFirearmTests(DatabaseFixture fixture) : IAsyncLifetime
         var variant = Assert.Single(first.Variants);
         Assert.True(variant.IsBaseVariant);
         Assert.Equal("test-rifle", variant.Details.Slug);
-        Assert.Equal(["country", "designDate", "mechanism", "primaryCartridge"], first.MissingForPublish);
+        Assert.Equal(["country", "designDate", "primaryCartridge"], first.MissingForPublish); // a mechanism can follow (ADR-0008)
         Assert.Contains("name", first.LockedFields);
         Assert.Contains("summary", first.LockedFields);
         Assert.DoesNotContain("designDate", first.LockedFields);
@@ -312,7 +312,7 @@ public sealed class AdminFirearmTests(DatabaseFixture fixture) : IAsyncLifetime
         var f = await CreateAsync(new { name = "Publish Probe" });
 
         var refused = await ProblemAsync(await PostAsync(f, "/publish"), HttpStatusCode.BadRequest);
-        Assert.Equal(4, refused.GetProperty("missingForPublish").GetArrayLength());
+        Assert.Equal(3, refused.GetProperty("missingForPublish").GetArrayLength()); // country, design date, primary cartridge (ADR-0008)
 
         f = await PublishAsync(f);
         Assert.Equal(PublishStatus.Published, f.Status);
@@ -364,7 +364,7 @@ public sealed class AdminFirearmTests(DatabaseFixture fixture) : IAsyncLifetime
         var item = Assert.Single(page!.Items);
         Assert.Equal("queue-probe", item.Slug);
         Assert.Equal("Q99999991", item.WikidataId);
-        Assert.Contains("mechanism", item.MissingForPublish);
+        Assert.Contains("designDate", item.MissingForPublish);
 
         // The row's version publishes without loading the firearm first.
         Assert.Equal(created.Version, item.Version);

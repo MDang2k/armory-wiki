@@ -205,7 +205,7 @@ internal static class AdminResourceSpecs
             c.Set("country", b.Country, i.Country, () => k.CountryOfOriginId = refs.CountryId);
             c.Set("description", b.Description, i.Description, () => k.Description = i.Description);
         },
-        MissingForPublish = k => [.. k.Type is null ? ["type"] : Array.Empty<string>(), .. k.CountryOfOriginId is null ? ["country"] : Array.Empty<string>()],
+        MissingForPublish = _ => [], // a name is enough (ADR-0008)
         ReferencedByAsync = async (db, id, ct) =>
         [
             .. await db.VariantCartridges.IgnoreQueryFilters().Where(v => v.CartridgeId == id)

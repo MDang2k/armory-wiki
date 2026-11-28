@@ -78,6 +78,7 @@ docker compose -f docker-compose.prod.yml run --rm api import-wikidata
 docker compose -f docker-compose.prod.yml run --rm api import-commons
 docker compose -f docker-compose.prod.yml run --rm api import-wikipedia
 docker compose -f docker-compose.prod.yml run --rm api import-fw-videos   # needs YOUTUBE_API_KEY
+docker compose -f docker-compose.prod.yml run --rm api publish-ready --dry-run   # then without --dry-run: publishes the ready drafts (ADR-0008)
 
 # Roll back to an earlier build: any commit SHA that CI built.
 IMAGE_TAG=<sha> docker compose -f docker-compose.prod.yml up -d
