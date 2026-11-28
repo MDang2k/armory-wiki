@@ -22,16 +22,38 @@ public sealed class FileStore(string root)
                 await File.WriteAllBytesAsync(Path.Combine(temp, name), content, ct);
             }
 
-            if (!Directory.Exists(final))
-            {
-                Directory.Move(temp, final);
-            }
+            await MoveAsync(temp, final, ct);
         }
         finally
         {
             if (Directory.Exists(temp))
             {
                 Directory.Delete(temp, recursive: true); // failed, or another writer finished first
+            }
+        }
+    }
+
+    /// <summary>
+    /// Renames the finished temp folder into place. On Windows a just-written file is often held open for a moment
+    /// (antivirus, the indexer), which makes the rename fail with "access denied": retry briefly before giving up.
+    /// </summary>
+    private static async Task MoveAsync(string temp, string final, CancellationToken ct)
+    {
+        for (var attempt = 1; ; attempt++)
+        {
+            if (Directory.Exists(final))
+            {
+                return; // another writer finished first; the finally block removes our copy
+            }
+
+            try
+            {
+                Directory.Move(temp, final);
+                return;
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException && attempt < 5)
+            {
+                await Task.Delay(100 * attempt, ct);
             }
         }
     }
