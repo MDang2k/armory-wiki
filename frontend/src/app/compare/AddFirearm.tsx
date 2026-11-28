@@ -8,7 +8,7 @@ import { compareHref, MAX_COMPARED } from "@/lib/compare";
 const DEBOUNCE_MS = 300;
 
 /** Search to add a firearm to the comparison; the browser calls the public list API (same origin). */
-export function AddFirearm({ slugs }: { slugs: string[] }) {
+export function AddFirearm({ slugs, diff }: { slugs: string[]; diff: boolean }) {
   const [q, setQ] = useState("");
   const [results, setResults] = useState<Dto<"FirearmListItemDto">[]>([]);
 
@@ -60,7 +60,7 @@ export function AddFirearm({ slugs }: { slugs: string[] }) {
           {results.map((f) => (
             <li key={f.slug}>
               <Link
-                href={compareHref([...slugs, f.slug])}
+                href={compareHref([...slugs, f.slug], diff)}
                 onClick={() => setQ("")}
                 className="block px-3 py-1.5 hover:bg-surface hover:no-underline"
               >

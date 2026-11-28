@@ -505,10 +505,10 @@ Built in three slices (8a–8c), each tested, reviewed and committed on its own.
 - [x] `/timeline`: server-rendered, no new dependency: a year axis, each firearm a bar from its design year to `yearTo` (a dot when single), rows packed by a pure lane-packing function, horizontal scroll, each item a link; filters (year range, default 1900–1950, country, tag) as a plain GET form; "narrow the range or filters" when the cap is hit. Timeline joins the header nav and the sitemap. Rows are packed with each label's width, so labels never overlap
 
 **8c: compare differences, and the check at scale**
-- [ ] Compare: rows where the firearms differ are emphasised, matching rows muted, and "Show only differences" (`?diff=1`) hides the matching ones. No best/worst colouring (whether more is better depends on the row)
-- [ ] The "Done when" run on a scratch database (a separate compose project, never the dev or production one): `import-wikidata` into it, publish everything there with one throwaway SQL update (testing only), point a local API at it, click through the three features, then delete the scratch database
+- [x] Compare: rows where the firearms differ are emphasised, matching rows muted, and "Show only differences" (`?diff=1`) hides the matching ones. No best/worst colouring (whether more is better depends on the row). Rows compare the stored metric values, so unit formatting never hides a difference; screen readers hear "(differs)"
+- [x] The "Done when" run on a scratch database (a separate compose project, never the dev or production one): `import-wikidata` into it, publish everything there with one throwaway SQL update (testing only), point a local API at it, click through the three features, then delete the scratch database. Done on 2026-11-28: 2,220 firearms and 136 lineage relations imported, 539 dated; the M1911 family (28 derivatives in one row) showed that a wide family fits only at an unreadable size, so the graph now opens no smaller than 70% (centred on the root) with a pan hint; the timeline showed 500 of 539 with the notice; compare of M1911, CZ 75 and Glock 17 marked the differing rows
 
-**Done when:** each feature works against the imported dataset, not just the seed, and `npm run build` passes.
+**Done when** (met: the scratch run above, and `npm run build` passes): each feature works against the imported dataset, not just the seed, and `npm run build` passes.
 
 ### Later (unscheduled)
 - Public registration, `Contributor` / `TrustedEditor` roles, `Revision` entity with moderation queue, history and rollback, rate limiting, contribution guidelines (§8)
