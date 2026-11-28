@@ -510,6 +510,16 @@ Built in three slices (8a–8c), each tested, reviewed and committed on its own.
 
 **Done when** (met: the scratch run above, and `npm run build` passes): each feature works against the imported dataset, not just the seed, and `npm run build` passes.
 
+### Phase 9: Magazines
+A firearm takes more than its standard magazine (the AK-47: the 30-round magazine, and the RPK's 40-round box and 75-round drum). Decided so far (GLOSSARY.md: *magazine*, *compatible magazine*, *standard-issue magazine*); the rest is settled in the Phase 9 grilling, then sliced like the phases before:
+
+- A **magazine catalog**: `Magazine` is an entry of its own (name, type, capacity, cartridge, country, designer or maker, images and sources), published like other content, with a public list and page
+- `Variant.MagazineCapacityStandard` stays as it is (infobox, compare, filters, imports); a magazine can be marked a firearm's standard-issue one when known, never required
+- Compatibility is recorded per firearm, with an optional variant when only some variants take a magazine; firearm pages list their compatible magazines
+- No magazine importer at first: entries are written in the admin. Wikidata's coverage is checked during the grilling before deciding for good
+
+**Done when:** to be set in the grilling.
+
 ### Later (unscheduled)
 - Public registration, `Contributor` / `TrustedEditor` roles, `Revision` entity with moderation queue, history and rollback, rate limiting, contribution guidelines (§8)
 - Wikipedia prose import for people, organizations and cartridges

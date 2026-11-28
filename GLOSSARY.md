@@ -110,7 +110,19 @@ _Avoid_: practical rate of fire
 The point-target range stated by the adopting military.
 
 **Standard magazine capacity**:
-The number of rounds in the standard-issue magazine.
+The number of rounds in the *standard-issue magazine*, known even when that magazine has no entry of its own.
+
+**Magazine**:
+A container that holds cartridges and feeds them into a firearm, with its own design: a box, drum, casket, pan, helical or tubular magazine of a given capacity, for one cartridge (the RPK 75-round drum).
+_Avoid_: mag, clip (a clip only loads a magazine)
+
+**Compatible magazine**:
+A magazine a firearm accepts: all of its variants, or only some of them. The 30-round AK magazine and the RPK's 40-round box and 75-round drum are all compatible magazines of the AK-47.
+_Avoid_: fits, accepted magazine
+
+**Standard-issue magazine**:
+The compatible magazine a firearm was issued with. Its capacity is the firearm's *standard magazine capacity*.
+_Avoid_: default magazine, stock magazine
 
 ## Ammunition
 
